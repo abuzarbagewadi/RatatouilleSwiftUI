@@ -22,13 +22,15 @@ struct RecipeMatch: Identifiable, Hashable {
     let recipe: Recipe
     let matchedIngredients: [String]
     let missingIngredients: [String]
+    let matchedCoreIngredients: [String]
+    let missingCoreIngredients: [String]
+    let weightedScore: Double
 
     var score: Int {
         matchedIngredients.count
     }
 
     var matchRatio: Double {
-        guard !recipe.ingredients.isEmpty else { return 0 }
-        return Double(score) / Double(recipe.ingredients.count)
+        weightedScore
     }
 }

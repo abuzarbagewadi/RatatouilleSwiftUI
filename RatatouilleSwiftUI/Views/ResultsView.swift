@@ -65,7 +65,7 @@ struct ResultsView: View {
                             .lineLimit(2)
                             .minimumScaleFactor(0.75)
 
-                        Text("\(match.score) matched / \(match.recipe.totalTime) min")
+                        Text("\(Int(match.matchRatio * 100))% pantry fit / \(match.recipe.totalTime) min")
                             .font(.subheadline.weight(.medium))
                             .foregroundStyle(.secondary)
                     }
@@ -134,6 +134,11 @@ struct MatchSummary: View {
         VStack(alignment: .leading, spacing: 8) {
             Label(match.matchedIngredients.joined(separator: ", "), systemImage: "checkmark.circle.fill")
                 .foregroundStyle(AppTheme.mint)
+
+            if !match.matchedCoreIngredients.isEmpty {
+                Label("Core: \(match.matchedCoreIngredients.prefix(3).joined(separator: ", "))", systemImage: "star.fill")
+                    .foregroundStyle(AppTheme.saffron)
+            }
 
             if !match.missingIngredients.isEmpty {
                 Label(match.missingIngredients.prefix(4).joined(separator: ", "), systemImage: "cart")
