@@ -12,6 +12,7 @@ struct RecipeDetailView: View {
                         .foregroundStyle(AppTheme.ink)
 
                     HStack {
+                        Label("\(Int(match.matchRatio * 100))% fit", systemImage: "sparkles")
                         Label("\(match.recipe.totalTime) min", systemImage: "clock")
                         Label(match.recipe.course.capitalized, systemImage: "menucard")
                     }
@@ -22,16 +23,34 @@ struct RecipeDetailView: View {
             }
 
             Section("You Have") {
+                if !match.matchedCoreIngredients.isEmpty {
+                    ForEach(match.matchedCoreIngredients, id: \.self) { ingredient in
+                        Label(ingredient, systemImage: "star.fill")
+                            .foregroundStyle(AppTheme.saffron)
+                    }
+                }
+
                 ForEach(match.matchedIngredients, id: \.self) { ingredient in
-                    Label(ingredient, systemImage: "checkmark.circle.fill")
-                        .foregroundStyle(AppTheme.mint)
+                    if !match.matchedCoreIngredients.contains(ingredient) {
+                        Label(ingredient, systemImage: "checkmark.circle.fill")
+                            .foregroundStyle(AppTheme.mint)
+                    }
                 }
             }
 
             Section("You May Need") {
+                if !match.missingCoreIngredients.isEmpty {
+                    ForEach(match.missingCoreIngredients, id: \.self) { ingredient in
+                        Label(ingredient, systemImage: "star")
+                            .foregroundStyle(AppTheme.coral)
+                    }
+                }
+
                 ForEach(match.missingIngredients, id: \.self) { ingredient in
-                    Label(ingredient, systemImage: "cart")
-                        .foregroundStyle(AppTheme.coral)
+                    if !match.missingCoreIngredients.contains(ingredient) {
+                        Label(ingredient, systemImage: "cart")
+                            .foregroundStyle(AppTheme.coral)
+                    }
                 }
             }
 
