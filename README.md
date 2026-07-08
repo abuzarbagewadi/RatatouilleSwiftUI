@@ -1,6 +1,6 @@
 # Ratatouille SwiftUI
 
-Ratatouille SwiftUI is a native iOS rebuild of my original Flutter food recommendation prototype. The app helps users turn pantry ingredients into Indian recipe ideas, with recommendations running locally from a bundled dataset.
+Ratatouille SwiftUI is a native iOS rebuild of the original Flutter food recommendation prototype that my team and me had built for a hackathon. The app helps users turn pantry ingredients into Indian recipe ideas, with recommendations running locally from a bundled dataset.
 
 The goal of this version is to show a cleaner iOS product direction: SwiftUI, native navigation, on-device data, and a path toward Vision/Core ML ingredient recognition.
 
